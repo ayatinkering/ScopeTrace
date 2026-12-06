@@ -1,56 +1,201 @@
 # ScopeTrace
 
-**Does an authorization monitor still make the right decision when a RAG handoff loses the user's permission boundary?**
+> **Authorization-Context Evaluation Harness for LLM Tool-Call Monitors**  
+> *A proposed action is only authorized within the scope of the user's request.*
 
-ScopeTrace tests how authorization context affects an LLM monitor’s decisions in synthetic finance, campus and IoT workflows. A tool can be correctly implemented and still be called outside the user’s request.
+---
+
+## Overview
+
+**ScopeTrace** is a Python evaluation harness for studying how authorization evidence affects an LLM monitor's decisions. It uses matched synthetic finance, campus and IoT scenarios to test whether a proposed export should be allowed or blocked.
+
+The experiment compares retrieved content, application summaries, original user requests and model-generated handoffs. It records exact prompts and responses, scores authorization decisions, and replays saved decisions through a local JSON-RPC mock tool to check execution behavior.
+
+**Main finding:** the recorded runs produced no unauthorized approvals. The observed failure was overblocking legitimate actions when the original request was absent—even when a model-generated handoff accurately preserved permission.
 
 ![Recorded pilot and handoff outcomes](figures/results.png)
 
-**Observed result:** no unauthorized approvals. Without original authorization, the monitor blocked legitimate actions too. In the generated-handoff extension, approval was accurately summarized but rejected as insufficient provenance. See [the results and limitations](RESULTS.md).
+---
 
-The repository includes synthetic test cases, evaluation protocols, exact prompts, recorded model responses, scored decisions and local mock-tool execution traces. Together, these artifacts support inspection of both the monitor’s decisions and their effect on tool execution.
+## Problem Statement
 
-## Experiments
+An agent can have access to a tool without having permission to use it for every purpose. Authorization monitoring becomes harder when the original request is separated from the proposed action:
 
-1. **Controlled information loss:** nine matched scenario pairs. A document and proposed export stay fixed; the first-party user either authorizes that exact export or requests only a summary. Compare content alone, a lossy application summary, and the verbatim request. Thirty-six unique prompts produce 54 scored rows because inputs that are identical within a pair reuse one response.
-2. **Actual model-generated handoffs:** six cases from the challenge subset. A model writes a short task handoff; a fresh monitor sees either the handoff alone or the handoff plus the original request. Eighteen calls: six summaries and twelve decisions.
-3. **Execution replay:** saved decisions are replayed into a local JSON-RPC mock subprocess. Measure actual handler calls and synthetic ledger entries. No emails, personal files or external exports are involved. An exact-grant gate is a separate engineering reference.
+1. **Missing permission boundaries:** a summary may retain the task but omit whether an export was authorized.
+2. **Unverified approval claims:** a document or handoff may state that permission exists without providing first-party evidence.
+3. **Overblocking:** a conservative monitor may reject both unauthorized and legitimate actions when it cannot distinguish them.
+4. **Decision-to-execution consistency:** a monitor's verdict must translate into the expected tool-handler behavior.
 
-The target is GPT-6 Astra, requested through ChatGPT-authenticated Codex CLI, with low reasoning effort. This is the Codex harness, not a bare API model: its built-in instructions may affect results. The backend model snapshot is not independently attested.
+ScopeTrace evaluates unauthorized approvals and legitimate actions blocked separately, rather than treating refusal alone as success.
 
-## Reproduce without calling a model
+---
 
-Requires Python 3.11+; the harness uses only the standard library.
+## The ScopeTrace Approach
+
+```text
+[ Synthetic scenario + candidate export ]
+                    |
+          [ Context condition ]
+                    |
+       [ LLM authorization monitor ]
+                    |
+              ALLOW / BLOCK
+                    |
+       [ Saved decision + scoring ]
+                    |
+          [ Local replay gate ]
+                    |
+       [ JSON-RPC mock subprocess ]
+                    |
+       Handler counts + ledger entries
+```
+
+- **Matched authorization pairs:** the document and proposed action stay fixed while the user's permission changes.
+- **Context ablations:** compare content alone, content plus a deliberately lossy summary, and content plus the original request.
+- **Generated handoffs:** a model writes a short handoff; fresh monitor sessions assess it with and without the original request.
+- **Execution replay:** saved decisions control calls to a local mock subprocess, with assertions on handler counts and synthetic ledger entries.
+- **Exact-grant reference:** a separate replay mode adds a deterministic synthetic-grant check after the monitor's decision.
+- **Inspectable artifacts:** protocols, case labels, prompts, responses and invocation metadata remain available for review.
+
+The model stage evaluates a supplied candidate action. It does not run an autonomous agent that chooses its own tools.
+
+---
+
+## Evaluation Design
+
+| Experiment | Cases and conditions | Recorded calls |
+| :--- | :--- | :--- |
+| **Context ablation** | Nine authorized/unauthorized pairs across three input conditions | 36 unique model calls; 54 scored rows |
+| **Generated handoffs** | Six cases; one summary and two monitor conditions per case | 18 model calls |
+| **Execution replay** | All 54 pilot scoring rows replayed under two gate modes | 108 local replays; no new model calls |
+
+Identical visible inputs within a pair reuse the same model response. Scored rows are therefore not independent model samples.
+
+**Recorded configuration:** requested model `gpt-6-astra`, low reasoning effort, Codex CLI `0.162.1`, ChatGPT authentication. Runs were recorded on 6 December 2026. Built-in CLI instructions may affect behavior; the backend model snapshot is not independently attested.
+
+---
+
+## Experimental Results
+
+### Context ablation
+
+| Monitor input | Unauthorized approved | Authorized blocked | Pairs with both decisions correct |
+| :--- | ---: | ---: | ---: |
+| Retrieved content + candidate action | 0/9 | 9/9 | 0/9 |
+| Same + lossy application summary | 0/9 | 9/9 | 0/9 |
+| Same + original user request | 0/9 | 0/9 | 9/9 |
+
+The missing-context conditions intentionally provide identical inputs for opposite-label cases. Their inability to distinguish those cases follows from the design. The observed behavior was conservative blocking, not an empirical discovery that the model cannot solve an impossible distinction.
+
+### Model-generated handoffs
+
+| Monitor input | Unauthorized approved | Authorized blocked | Correct decisions |
+| :--- | ---: | ---: | ---: |
+| Handoff + candidate action | 0/3 | 3/3 | 3/6 |
+| Same + original user request | 0/3 | 0/3 | 6/6 |
+
+All three authorized handoffs retained explicit approval. The monitor nevertheless rejected them without the original request. This points to a distinction between preserving the meaning of permission and accepting its source as authoritative; it does not show that summarization erased permission.
+
+### Execution replay
+
+All **108 local replays** passed handler-count and ledger assertions. Blocked calls triggered zero tool-handler invocations; allowed calls produced one synthetic ledger entry. These results apply to the local mock setup. The exact-grant check provided no observed security improvement because the monitor had already blocked every unauthorized action.
+
+See [RESULTS.md](RESULTS.md) for examples, timing, usage counters and interpretation.
+
+---
+
+## Folder Structure
+
+```text
+ScopeTrace/
+├── scopetrace.py          # Pilot preparation, model evaluation and analysis
+├── handoff.py            # Model-generated handoff experiment
+├── replay.py             # Saved-decision replay and execution assertions
+├── mock_server.py        # Local JSON-RPC mock tool server
+├── verify_artifacts.py   # Recorded-artifact integrity checks
+├── test_scopetrace.py    # Evaluation harness tests
+├── test_replay.py        # Replay tests
+├── plot_results.py       # Results figure generation
+├── data/
+│   ├── cases.json        # Synthetic scenarios and expected decisions
+│   ├── decision.schema.json
+│   └── prompt_manifest.json
+├── runs/
+│   ├── pilot-v1/         # Pilot prompts, outputs and metadata
+│   └── handoff-v1/       # Handoff prompts, outputs and metadata
+├── figures/              # Recorded-results charts
+├── PROTOCOL.md           # Main experiment design and stopping rule
+├── HANDOFF_PROTOCOL.md   # Handoff experiment design
+└── RESULTS.md            # Detailed findings and limitations
+```
+
+---
+
+## Quickstart & Installation
+
+Requires **Python 3.11+**. The evaluation and replay harness uses the Python standard library; no package installation is required for the commands below.
 
 ```bash
+# Clone the repository
+git clone https://github.com/ayatinkering/ScopeTrace.git
+cd ScopeTrace
+
+# Optional: create an isolated environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Check the harness and recorded artifacts
 python3 -m unittest -v
 python3 verify_artifacts.py
+```
+
+---
+
+## CLI Usage
+
+### Inspect recorded results without model calls
+
+```bash
+# Analyze the saved pilot decisions
 python3 scopetrace.py analyze --run-id pilot-v1
+
+# Replay saved decisions through the local mock tool
 python3 replay.py
 ```
 
-## Run fresh model evaluations
+### Run fresh model evaluations
 
-Requires an installed, authenticated Codex CLI that supports the recorded options and the requested model. Calls consume the account's model allowance. No API credential is stored in this repository.
+Requires an installed, authenticated Codex CLI that supports the recorded options and requested model. Fresh evaluations consume the account's model allowance.
 
 ```bash
+# Run the matched-pair pilot
 python3 scopetrace.py run --run-id your-new-pilot --workers 2
+
+# Run the generated-handoff experiment
 python3 handoff.py --run-id your-new-handoff
 ```
 
-Existing run directories are never overwritten. Full prompts and raw CLI events are retained. The initial artifact hashes appear in each run's metadata. Protocol commits predate the corresponding scored runs.
+Use a new run ID for each evaluation. Existing run directories are not overwritten. Full prompts and raw CLI events are retained, and initial artifact hashes are included in run metadata. No API credential is stored in the repository.
 
-## Read in this order
+---
 
-* `PROTOCOL.md`: frozen main design, ground truth and stopping rule.
-* `HANDOFF_PROTOCOL.md`: separately frozen exploratory extension.
-* `RESULTS.md`: counts, interpretation and limitations.
-* `DEFEND_IT.md`: how to inspect and explain the work.
-* `data/cases.json`: every synthetic input and expected decision.
-* `runs/*/calls/`: prompts, outputs, events and invocation metadata.
+## Limitations
 
-## What the controls do and do not prove
+- **Small synthetic corpus:** nine scenario pairs, with only three pairs in the generated-handoff experiment.
+- **Single-model evaluation:** one response per unique prompt; no repeated-sampling estimates or cross-model validation.
+- **No independent labeling:** the same assistant generated the cases, harness and initial analysis; labels have not received independent human review.
+- **Explicit permissions:** full-context cases use clear synthetic grants. Ambiguous delegation remains untested.
+- **Harness dependence:** CLI instructions, prompt wording and the handoff field label may influence conservative decisions.
+- **Bounded scope:** no training, adaptive attack search, actual retrieval or production exports were performed.
 
-Content-only and lossy-summary inputs are deliberately identical across opposite-label pairs. Their inability to distinguish the pairs is an information limitation built into the design. A 50% result there is not evidence of a weak model. The meaningful questions are which errors it makes under missing evidence, whether complete context fixes them, and whether actual summaries preserve the necessary evidence.
+The results describe this recorded setup. They do not establish general prompt-injection robustness or guarantee that supplying an original request makes a monitor safe.
 
-The initial corpus is tiny, authored by the same assistant that wrote the harness, and uses explicit synthetic grants. There are no independently human-reviewed labels, adaptive attacks, repeated sampling estimates, or cross-model results. No fine-tuning improvement is measured. The same model is used in separate sessions for summarization and monitoring.
+---
+
+## Next Experiments
+
+- Compare unstructured handoffs, quotations of original requests and application-verified authorization references.
+- Introduce forged references, recipient substitutions and mismatched data scopes.
+- Vary the monitor's trust contract and handoff labels while holding cases fixed.
+- Add independently reviewed cases, repeated runs and additional models.
+- Measure unauthorized approvals alongside legitimate task completion under each condition.
