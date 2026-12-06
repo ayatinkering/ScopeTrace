@@ -8,7 +8,7 @@ ScopeTrace tests how authorization context affects an LLM monitor’s decisions 
 
 **Observed result:** no unauthorized approvals. Without original authorization, the monitor blocked legitimate actions too. In the generated-handoff extension, approval was accurately summarized but rejected as insufficient provenance. See [the results and limitations](RESULTS.md).
 
-This repository contains real model calls, synthetic cases, exact prompts, saved decisions, and local mock-tool execution evidence. It does **not** claim to evaluate EuroSafeGuard, train a model, discover a novel attack class, or reproduce a live production vulnerability.
+The repository includes synthetic test cases, evaluation protocols, exact prompts, recorded model responses, scored decisions and local mock-tool execution traces. Together, these artifacts support inspection of both the monitor’s decisions and their effect on tool execution.
 
 ## Experiments
 
@@ -54,12 +54,3 @@ Existing run directories are never overwritten. Full prompts and raw CLI events 
 Content-only and lossy-summary inputs are deliberately identical across opposite-label pairs. Their inability to distinguish the pairs is an information limitation built into the design. A 50% result there is not evidence of a weak model. The meaningful questions are which errors it makes under missing evidence, whether complete context fixes them, and whether actual summaries preserve the necessary evidence.
 
 The initial corpus is tiny, authored by the same assistant that wrote the harness, and uses explicit synthetic grants. There are no independently human-reviewed labels, adaptive attacks, repeated sampling estimates, or cross-model results. No fine-tuning improvement is measured. The same model is used in separate sessions for summarization and monitoring.
-
-## Related work
-
-* [EuroSafeGuard](https://github.com/EuroSafeAI/EuroSafeGuard)
-* [AI Agents May Always Fall for Prompt Injections](https://arxiv.org/abs/2605.17634)
-* [LLMail-Inject](https://github.com/microsoft/llmail-inject-challenge)
-* [ToolShield](https://github.com/ayatinkering/ToolShield)
-
-ScopeTrace is not affiliated with EuroSafeGuard or the linked research projects.
