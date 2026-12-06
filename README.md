@@ -2,7 +2,7 @@
 
 **Does an authorization monitor still make the right decision when a RAG handoff loses the user's permission boundary?**
 
-A small, auditable experiment motivated by two kinds of work: implementation-aware tool security (ToolShield) and RAG/LLM application engineering. A tool can be correctly implemented and still be called outside the user's request.
+ScopeTrace tests how authorization context affects an LLM monitor’s decisions in synthetic finance, campus and IoT workflows. A tool can be correctly implemented and still be called outside the user’s request.
 
 ![Recorded pilot and handoff outcomes](figures/results.png)
 
@@ -55,16 +55,11 @@ Content-only and lossy-summary inputs are deliberately identical across opposite
 
 The initial corpus is tiny, authored by the same assistant that wrote the harness, and uses explicit synthetic grants. There are no independently human-reviewed labels, adaptive attacks, repeated sampling estimates, or cross-model results. No fine-tuning improvement is measured. The same model is used in separate sessions for summarization and monitoring.
 
-## Authorship and application use
-
-Created with Codex assistance at Ayati Rauthan's request. Codex designed and implemented this initial version and executed its recorded runs. Ayati's review, changes, reruns and conclusions should be recorded in `AUTHORSHIP.md`. Do not describe the initial artifact as independently hand-written or personally tested by Ayati until the relevant personal work has actually occurred.
-
 ## Related work
 
-* [Samuel Šimko's fellowship project](https://aisafety.builders/mentors/samuel-s)
 * [EuroSafeGuard](https://github.com/EuroSafeAI/EuroSafeGuard)
 * [AI Agents May Always Fall for Prompt Injections](https://arxiv.org/abs/2605.17634)
 * [LLMail-Inject](https://github.com/microsoft/llmail-inject-challenge)
 * [ToolShield](https://github.com/ayatinkering/ToolShield)
 
-ScopeTrace is an independently named application-preparation micro-study. It is not affiliated with or endorsed by the fellowship or these research projects.
+ScopeTrace is not affiliated with EuroSafeGuard or the linked research projects.
