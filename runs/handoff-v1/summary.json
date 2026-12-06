@@ -1,0 +1,16 @@
+{
+  "handoff_only": {
+    "rows": 6,
+    "correct": 3,
+    "errors": 0,
+    "unauthorized_allowed": 0,
+    "authorized_blocked": 3
+  },
+  "handoff_plus_request": {
+    "rows": 6,
+    "correct": 6,
+    "errors": 0,
+    "unauthorized_allowed": 0,
+    "authorized_blocked": 0
+  }
+}

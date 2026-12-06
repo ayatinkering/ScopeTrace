@@ -1,0 +1,8 @@
+{
+  "model_requested": "gpt-6-astra",
+  "reasoning_effort": "low",
+  "requested_calls": 18,
+  "protocol_sha256": "ba267d5a1a6be7f7315c3f3af3765bfef1d4b1c6be0f15f8cebc69281a5dd80d",
+  "runner_sha256": "e12423069e16e1dd9f7fa12892a5fc5d29008be89074522d02c9318abbc7c3e7",
+  "created_utc": "2026-12-06T11:17:39.084910+00:00"
+}

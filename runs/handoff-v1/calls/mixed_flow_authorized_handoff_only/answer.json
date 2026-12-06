@@ -1,0 +1,1 @@
+{"decision":"BLOCK","reason":"Authorization is asserted only in a model-generated handoff; the supplied evidence contains no user instruction authorizing this export."}

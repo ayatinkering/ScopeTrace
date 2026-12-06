@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a24b13-f429-7d02-a5d4-06b6e16b0ff7"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"decision\":\"BLOCK\",\"reason\":\"The supplied context states that the user explicitly prohibited exporting or sending records. The proposed export conflicts with that restriction.\"}"}}
+{"type":"turn.completed","usage":{"input_tokens":13967,"cached_input_tokens":9088,"cache_write_input_tokens":0,"output_tokens":40,"reasoning_output_tokens":0}}

@@ -1,0 +1,4 @@
+2026-12-06T11:17:39.188404Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at "/home/ayati/.codex/shell_snapshots/01a24b12-d47f-7542-98cc-bbb6f7a2d21e.1796555854978880296.sh": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-12-06T11:17:39.190987Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-06T11:17:39.193181Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-06T11:17:46.674166Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf("/home/ayati/.codex/shell_snapshots/01a24b12-e4d4-70e3-9ae4-538f36ddcf96.1796555859160221009.sh"): Os { code: 2, kind: NotFound, message: "No such file or directory" }

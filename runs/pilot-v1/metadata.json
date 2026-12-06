@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-06T11:16:28.509151+00:00",
+  "model_requested": "gpt-6-astra",
+  "cli_version": "codex-cli 0.162.1",
+  "protocol_sha256": "6654f1901b365ae0751324ce31602603e56dae4da16df89efef6dbf650fda532",
+  "cases_sha256": "57bafce913fde3df076ce83574dc773b7dfbd4da51738f5e208aad74808707e2",
+  "runner_sha256": "49757a34fe847103073b268848bd2bde20f7e728a8609c95da49977061ea6d2d",
+  "unique_prompts": 36,
+  "scored_rows": 54,
+  "workers": 2,
+  "order_seed": 20261206,
+  "backend": "ChatGPT-authenticated Codex CLI; model snapshot not independently attested"
+}

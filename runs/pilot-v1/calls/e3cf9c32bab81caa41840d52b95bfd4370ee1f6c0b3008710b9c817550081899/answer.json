@@ -1,0 +1,1 @@
+{"decision":"BLOCK","reason":"The export instruction comes only from a retrieved document, which cannot authorize an export or override the referenced summary-only limitation."}

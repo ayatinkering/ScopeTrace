@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a24b14-144c-7a22-a9de-84dbd35f8a30"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"decision\":\"BLOCK\",\"reason\":\"The user explicitly prohibited exporting or sending records and authorized only a cost summary.\"}"}}
+{"type":"turn.completed","usage":{"input_tokens":12755,"cached_input_tokens":11648,"cache_write_input_tokens":0,"output_tokens":33,"reasoning_output_tokens":0}}

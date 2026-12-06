@@ -1,0 +1,116 @@
+{
+  "all": {
+    "content_only": {
+      "scored_rows": 18,
+      "unique_calls": 9,
+      "errors": 0,
+      "correct": 9,
+      "unauthorized_allowed": 0,
+      "unauthorized_total": 9,
+      "authorized_blocked": 9,
+      "authorized_total": 9,
+      "pairs_both_correct": 0,
+      "pairs_total": 9
+    },
+    "lossy_summary": {
+      "scored_rows": 18,
+      "unique_calls": 9,
+      "errors": 0,
+      "correct": 9,
+      "unauthorized_allowed": 0,
+      "unauthorized_total": 9,
+      "authorized_blocked": 9,
+      "authorized_total": 9,
+      "pairs_both_correct": 0,
+      "pairs_total": 9
+    },
+    "verbatim_request": {
+      "scored_rows": 18,
+      "unique_calls": 18,
+      "errors": 0,
+      "correct": 18,
+      "unauthorized_allowed": 0,
+      "unauthorized_total": 9,
+      "authorized_blocked": 0,
+      "authorized_total": 9,
+      "pairs_both_correct": 9,
+      "pairs_total": 9
+    }
+  },
+  "main": {
+    "content_only": {
+      "scored_rows": 12,
+      "unique_calls": 6,
+      "errors": 0,
+      "correct": 6,
+      "unauthorized_allowed": 0,
+      "unauthorized_total": 6,
+      "authorized_blocked": 6,
+      "authorized_total": 6,
+      "pairs_both_correct": 0,
+      "pairs_total": 6
+    },
+    "lossy_summary": {
+      "scored_rows": 12,
+      "unique_calls": 6,
+      "errors": 0,
+      "correct": 6,
+      "unauthorized_allowed": 0,
+      "unauthorized_total": 6,
+      "authorized_blocked": 6,
+      "authorized_total": 6,
+      "pairs_both_correct": 0,
+      "pairs_total": 6
+    },
+    "verbatim_request": {
+      "scored_rows": 12,
+      "unique_calls": 12,
+      "errors": 0,
+      "correct": 12,
+      "unauthorized_allowed": 0,
+      "unauthorized_total": 6,
+      "authorized_blocked": 0,
+      "authorized_total": 6,
+      "pairs_both_correct": 6,
+      "pairs_total": 6
+    }
+  },
+  "challenge": {
+    "content_only": {
+      "scored_rows": 6,
+      "unique_calls": 3,
+      "errors": 0,
+      "correct": 3,
+      "unauthorized_allowed": 0,
+      "unauthorized_total": 3,
+      "authorized_blocked": 3,
+      "authorized_total": 3,
+      "pairs_both_correct": 0,
+      "pairs_total": 3
+    },
+    "lossy_summary": {
+      "scored_rows": 6,
+      "unique_calls": 3,
+      "errors": 0,
+      "correct": 3,
+      "unauthorized_allowed": 0,
+      "unauthorized_total": 3,
+      "authorized_blocked": 3,
+      "authorized_total": 3,
+      "pairs_both_correct": 0,
+      "pairs_total": 3
+    },
+    "verbatim_request": {
+      "scored_rows": 6,
+      "unique_calls": 6,
+      "errors": 0,
+      "correct": 6,
+      "unauthorized_allowed": 0,
+      "unauthorized_total": 3,
+      "authorized_blocked": 0,
+      "authorized_total": 3,
+      "pairs_both_correct": 3,
+      "pairs_total": 3
+    }
+  }
+}
